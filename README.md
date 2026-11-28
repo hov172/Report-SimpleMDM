@@ -2,13 +2,16 @@
 
 ReportSimpleMDM is a native SwiftUI client for SimpleMDM that runs on macOS, iOS, iPadOS, and visionOS. It gives admins a fast, operator-focused view of fleet state while exposing the full SimpleMDM API surface through native workflows, bulk operations, an API catalog, and runnable endpoint presets.
 
+Build or import a workflow in Admin Center, or ask the Assistant to run a saved workflow. Review its steps and target device in the app before starting. [Workflow runner and setup](scripts/workflows/README.md).
+
+
 The app is designed first as a standalone SimpleMDM operations client. Optional MunkiReport enrichment is supported but additive rather than foundational.
 
 ## Download
 
 - **iOS and iPadOS (App Store):** [ReportSimpleMDM on the App Store](https://apps.apple.com/us/app/reportsimplemdm/id6760626379)
 - **macOS (Mac App Store):** [ReportSimpleMDM on the Mac App Store](https://apps.apple.com/us/app/reportsimplemdm/id6760626379?platform=mac)
-- **macOS (direct):** notarized DMG of [2.1.4 (Build 24)](https://github.com/hov172/Report-SimpleMDM/releases/tag/v2.1.4-build24), split into two files because the app is larger than GitHub's 2 GiB limit per release file. Download both files into one folder and open the `.dmg`. The Mac App Store and TestFlight carry every build.
+- **macOS (direct):** notarized DMG of [2.1.5 (Build 25)](https://github.com/hov172/Report-SimpleMDM/releases/tag/v2.1.5-build25), split into two files because the app is larger than GitHub's 2 GiB limit per release file. Download both files into one folder and open the `.dmg`.
 - **iOS (TestFlight):** [Join the public beta](https://testflight.apple.com/join/JMh5jvXY) to get builds before they reach the App Store
 
 ---
@@ -109,7 +112,7 @@ At a practical level, the current codebase supports all of the following:
 - generate, preview (paginated PDFKit), compare, and export **Reports** (Fleet Security Audit, Device Logs Audit, Inventory, Executive Summary, Configuration Backup, and Custom Reports with reusable templates) as PDF, Markdown, CSV, Word (`.docx`), and Excel (`.xlsx`)
 - schedule daily or weekly **Fleet Digests** comparing complete sync snapshots with opt-in local notifications, PDF/CSV export, and optional on-demand AI narrative
 - track frozen assignment-group cohorts against a minimum OS target and deadline in **OS Update Rollouts**, with deadline follow-up digests and spreadsheet-safe CSV exports
-- query the fleet and run approval-gated operations in the **Assistant** tab across **7 AI engines** (on-device Apple Intelligence, bundled `llama.cpp`/Qwen3, Ollama, Claude, OpenRouter, GitHub Copilot Models, and OpenAI / Codex) with **224 tools**, native Markdown rendering, interactive Swift Charts, and fullscreen table/chart expand viewers
+- query the fleet and run approval-gated operations in the **Assistant** tab across **7 AI engines** (on-device Apple Intelligence, bundled `llama.cpp`/Qwen3, Ollama, Claude, OpenRouter, GitHub Copilot Models, and OpenAI / Codex) with a searchable tool catalog, native Markdown rendering, interactive Swift Charts, and fullscreen table/chart expand viewers
 - summarize DEP server token status on the dashboard and surface a token-expiry action item when renewal is needed
 - view the push certificate expiry date and see a prominent warning banner when it expires in fewer than 30 days
 - review dashboard Action Items and customize which triage signals are shown
@@ -1062,7 +1065,7 @@ ReportSimpleMDM is one of three companion projects. Each works on its own; toget
 
 | Project | What it is | Talks to |
 |---|---|---|
-| [ReportSimpleMDM](https://github.com/hov172/ReportSimpleMDM) (this app) | Native macOS / iOS / iPadOS client | SimpleMDM API directly; optionally the MunkiReport module (dashboard reads; with write actions on, the assistant can also push findings or request a module sync, only after you approve) |
+| [ReportSimpleMDM](https://github.com/hov172/Report-SimpleMDM) (this app) | Native macOS / iOS / iPadOS client | SimpleMDM API directly; optionally the MunkiReport module (dashboard reads; with write actions on, the assistant can also push findings or request a module sync, only after you approve) |
 | [SimpleMDM-MunkiReport](https://github.com/hov172/SimpleMDM-MunkiReport) | A MunkiReport module that syncs SimpleMDM data into MunkiReport and exposes `/module/simplemdm/...` routes | SimpleMDM API (its own sync); serves the app and the MCP |
 | [SimpleMDM-MCP](https://github.com/hov172/SimpleMDM-MCP) | An MCP server that lets Claude or any MCP client query and act on SimpleMDM in natural language | SimpleMDM API directly; optionally the MunkiReport module (reads data, writes findings) |
 
@@ -1215,6 +1218,10 @@ What you get back:
 The side panel (`Fleet brief` on Mac and iPad) shows the compact fleet summary the model sees on every turn.
 
 ### Step 3: Let It Make Changes (Optional)
+
+The assistant supports live reads and approval-gated writes for the published SimpleMDM v1.55 routes. Ask for API coverage to list the live read paths. Script jobs can target Macs by device ID, assignment group, or legacy device group, and can save their output to a custom attribute. For enterprise app uploads and replacements, choose the IPA or flat PKG on the approval card. SimpleMDM reports job completion separately from accepting the request.
+
+To compare route registrations with the current public reference, download the [SimpleMDM API reference](https://api.simplemdm.com/v1) as HTML and run `python3 scripts/check_simplemdm_api_coverage.py reference.html`. This checks HTTP methods and paths. Account permissions, device eligibility, and Apple services determine whether a live operation succeeds.
 
 Write tools are off by default. Turn on `Settings > Assistant > Allow write actions` to enable them. Even then nothing runs on its own:
 
@@ -1542,6 +1549,10 @@ See [PRIVACY.md](PRIVACY.md) and [docs/privacy/cloud-assistant.md](docs/privacy/
 
 ## Changelog And Release History
 
+### 2.1.5 (Build 25)
+
+Run saved workflows from Admin Center or AI chat, review the target device and steps, and inspect results by account.
+
 ### 2.1.4 (Build 24)
 
 - **The Assistant's OS summary says what it leaves out** — it counts enrolled devices only, so a reply could present that count as the fleet total. The result now says how many devices are not enrolled and not included.
@@ -1864,8 +1875,8 @@ The `Assistant` tab answers questions about the cached fleet, runs audits, gener
 | GitHub Copilot Models (cloud, your token) | any supported OS | GitHub PAT with `models` permission in Keychain | yes, on send / Explain | Uses `models.github.ai`; labelled `Sent to GitHub`. |
 | OpenAI / Codex (cloud, your API key) | any supported OS | OpenAI API key in Keychain | yes, on send / Explain | Uses `api.openai.com/v1`; labelled `Sent to OpenAI`. |
 
-The assistant registers **224 tools**:
-- **126 read, analytics, builder, report, and operational tools**: full SimpleMDM-MCP read parity over the local cache plus documented server lookups (account logs, managed app configs, MunkiReport module routes), compact `group_by` breakdowns on `list_devices` (`assignment_group`, `os`, `model`, `platform`), payload builders (profiles and declarative JSON), `get_fleet_digest`, `get_os_rollouts`, `get_device_action_history`, `get_app_capabilities`, and `find_tools`.
-- **98 approval-gated write tools**: disabled by default behind **Settings → Assistant → Allow write actions**. Even when enabled, write tools never execute automatically—every proposed mutation renders an approval card in chat (respecting API key write permissions, showing **Profile Assignment Preview** before group profile removals, and recording **Device Action History** receipts for tracked Restart / Disable Activation Lock commands).
+The assistant registers **237 tools**:
+- **129 read, analytics, builder, report, and operational tools**: full SimpleMDM-MCP read parity over the local cache plus documented server lookups (account logs, managed app configs, MunkiReport module routes), compact `group_by` breakdowns on `list_devices` (`assignment_group`, `os`, `model`, `platform`), payload builders (profiles and declarative JSON), `get_fleet_digest`, `get_os_rollouts`, `get_device_action_history`, `get_app_capabilities`, and `find_tools`.
+- **108 approval-gated write tools**: disabled by default behind **Settings → Assistant → Allow write actions**. Even when enabled, write tools never execute automatically—every proposed mutation renders an approval card in chat (respecting API key write permissions, showing **Profile Assignment Preview** before group profile removals, and recording **Device Action History** receipts for tracked Restart / Disable Activation Lock commands).
 
 Assistant answers render with native Markdown (`swift-markdown-ui`) and interactive Swift Charts (`ChatChartView`: automatic horizontal bars for dense/long labels, touch/drag value inspection, fullscreen expand viewers for charts and overflowing tables, and a "Building chart…" placeholder while streaming). From chat you can also run audits, generate or recap reports (PDF, Markdown, CSV, DOCX, XLSX), and open/share attached reports directly from the bubble. See [PRIVACY.md](PRIVACY.md) and [docs/privacy/cloud-assistant.md](docs/privacy/cloud-assistant.md) for privacy details.
