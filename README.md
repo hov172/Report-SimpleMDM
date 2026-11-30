@@ -17,6 +17,9 @@ The app is designed first as a standalone SimpleMDM operations client. Optional 
 - **Safe by default:** installed-app checks need read access, and group and profile assignments need write access and your approval.
 - **Companion runner:** run workflows on a schedule or from a webhook with [the workflow runner](scripts/workflows/README.md).
 - **Assistant coverage:** tools now cover all 135 documented SimpleMDM API method and path pairs.
+- **What the Assistant can do:** ask about your fleet in plain language and get tables, charts and exportable reports back, look up device details, and draft or run saved workflows. It has 224 tools covering every documented SimpleMDM API route. Write actions are off by default, and when you turn them on, every change appears as an approval card before anything is sent.
+- **Pick your AI engine:** Apple Intelligence, the bundled on-device model, your own Ollama server, or a cloud engine (Claude, OpenRouter, GitHub Copilot Models, OpenAI / Codex) with your own API key. Cloud engines are off until you choose one and accept a one-time privacy notice, and secrets are redacted before anything is sent. [Set up a cloud engine](#set-up-a-cloud-engine-step-by-step).
+- **Quick Model switch:** the chat's More menu (iPhone) and side panel (iPad and Mac) have a Model item that switches engine or Claude model without opening Settings.
 - **Ollama:** Settings > Assistant shows the real tool count instead of a stale number.
 
 Earlier releases are in the [Changelog And Release History](#changelog-and-release-history).
