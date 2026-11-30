@@ -2,9 +2,6 @@
 
 ReportSimpleMDM is a native SwiftUI client for SimpleMDM that runs on macOS, iOS, iPadOS, and visionOS. It gives admins a fast, operator-focused view of fleet state while exposing the full SimpleMDM API surface through native workflows, bulk operations, an API catalog, and runnable endpoint presets.
 
-Build or import a workflow in Admin Center, or ask the Assistant to run a saved workflow. Review its steps and target device in the app before starting. [Workflow runner and setup](scripts/workflows/README.md).
-
-
 The app is designed first as a standalone SimpleMDM operations client. Optional MunkiReport enrichment is supported but additive rather than foundational.
 
 ## Download
@@ -13,6 +10,16 @@ The app is designed first as a standalone SimpleMDM operations client. Optional 
 - **macOS (Mac App Store):** [ReportSimpleMDM on the Mac App Store](https://apps.apple.com/us/app/reportsimplemdm/id6760626379?platform=mac)
 - **macOS (direct):** notarized DMG of [2.1.5 (Build 25)](https://github.com/hov172/Report-SimpleMDM/releases/tag/v2.1.5-build25), split into two files because the app is larger than GitHub's 2 GiB limit per release file. Download both files into one folder and open the `.dmg`.
 - **iOS (TestFlight):** [Join the public beta](https://testflight.apple.com/join/JMh5jvXY) to get builds before they reach the App Store
+
+## What's New in 2.1.5 (Build 25)
+
+- **Workflows:** save, import and export account-specific workflows from Admin Center or the Assistant. Pick a managed device, review its serial number and every step, then run it. Each run's result is shown in the app.
+- **Safe by default:** installed-app checks need read access, and group and profile assignments need write access and your approval.
+- **Companion runner:** run workflows on a schedule or from a webhook with [the workflow runner](scripts/workflows/README.md).
+- **Assistant coverage:** tools now cover all 135 documented SimpleMDM API method and path pairs.
+- **Ollama:** Settings > Assistant shows the real tool count instead of a stale number.
+
+Earlier releases are in the [Changelog And Release History](#changelog-and-release-history).
 
 ---
 ## 🌐 Connect With Me
