@@ -1,11 +1,13 @@
 # Privacy Policy
 
 **ReportSimpleMDM** (iOS, iPadOS, macOS, visionOS)
-Last updated: 2026-11-24
+Last updated: 2026-11-30
 
 ## Summary
 
 ReportSimpleMDM does not collect, store, or transmit any personal data to the developer or to any third party for analytics, advertising, or tracking. There are no developer accounts, no telemetry, and no ad or tracking SDKs.
+
+The optional cloud assistant engines are off until you choose one and supply your own API key. When you use one, your questions and the fleet data the assistant needs to answer them go directly from your device to the provider you picked, under your own key and that provider's terms. The developer never receives that data. See "Where the app sends data" below.
 
 ## What the app stores on your device
 
