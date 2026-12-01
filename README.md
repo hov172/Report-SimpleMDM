@@ -7,8 +7,8 @@ The app is designed first as a standalone SimpleMDM operations client. Optional 
 ## Download
 
 - **iOS and iPadOS (App Store):** [ReportSimpleMDM on the App Store](https://apps.apple.com/us/app/reportsimplemdm/id6760626379)
-- **macOS (Mac App Store):** [ReportSimpleMDM on the Mac App Store](https://apps.apple.com/us/app/reportsimplemdm/id6760626379?platform=mac)
-- **macOS (direct):** notarized DMG of [2.1.5 (Build 25)](https://github.com/hov172/Report-SimpleMDM/releases/tag/v2.1.5-build25), split into two files because the app is larger than GitHub's 2 GiB limit per release file. Download both files into one folder and open the `.dmg`.
+- **macOS (Mac App Store, recommended):** [ReportSimpleMDM on the Mac App Store](https://apps.apple.com/us/app/reportsimplemdm/id6760626379?platform=mac)
+- **macOS (direct, manual alternative):** notarized DMG of [2.1.5 (Build 25)](https://github.com/hov172/Report-SimpleMDM/releases/tag/v2.1.5-build25), split into two files because the app is larger than GitHub's 2 GiB limit per release file. Download both files into one folder and keep their original names (the second ends in `.002.dmgpart`; do not rename or merge them). Then open the `.dmg`, and macOS reads the second part automatically. If it will not open, run `hdiutil verify ReportSimpleMDM-2.1.5-b25.dmg` in that folder; a file smaller than the release listing means the download was cut short, so download it again. If double-clicking fails with error 110, run `hdiutil attach ReportSimpleMDM-2.1.5-b25.dmg` in Terminal from that folder, then `open /Volumes/ReportSimpleMDM` and drag the app to Applications.
 - **iOS (TestFlight):** [Join the public beta](https://testflight.apple.com/join/JMh5jvXY) to get builds before they reach the App Store
 
 ## What's New in 2.1.5 (Build 25)
