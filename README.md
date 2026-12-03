@@ -11,6 +11,27 @@ The app is designed first as a standalone SimpleMDM operations client. Optional 
 - **macOS (direct, manual alternative):** notarized DMG of [2.1.5 (Build 25)](https://github.com/hov172/Report-SimpleMDM/releases/tag/v2.1.5-build25), split into two files because the app is larger than GitHub's 2 GiB limit per release file. Download both files into one folder and keep their original names (the second ends in `.002.dmgpart`; do not rename or merge them). Then open the `.dmg`, and macOS reads the second part automatically. If it will not open, run `hdiutil verify ReportSimpleMDM-2.1.5-b25.dmg` in that folder; a file smaller than the release listing means the download was cut short, so download it again. If double-clicking fails with error 110, run `hdiutil attach ReportSimpleMDM-2.1.5-b25.dmg` in Terminal from that folder, then `open /Volumes/ReportSimpleMDM` and drag the app to Applications. A single-file copy (about 2.5 GB, no second part) is on [Google Drive](https://drive.google.com/file/d/188nmvtAo9eBdNK1X099vprilrqbH6QaF/view?usp=sharing).
 - **iOS (TestFlight):** [Join the public beta](https://testflight.apple.com/join/JMh5jvXY) to get builds before they reach the App Store
 
+## What's New in 2.1.7 (Build 27)
+
+- **Assistant app questions:** "which Macs have or lack Slack", including "Slack and Zoom", "Slack or Zoom", comma lists, and follow-ups like "what about Zoom", are scoped to the group, platform and window you name.
+- **Smarter names:** "MS Teams" finds "Microsoft Teams", "Chrome" finds "Google Chrome.app", "Zoom" finds "zoom.us", one-letter typos match, and the report says what each name matched and what it left out.
+- **Honest coverage:** lists that were never read, are over 24 hours old, or failed to refresh count as unknown, never as missing an app.
+- **Custom reports:** filter any combination of AND, OR and NOT conditions over every device field, installed apps, profiles and local users; malformed filters are rejected instead of matching everything.
+- **Share formats and progress:** every report type exports every format, and the chat shows live progress while a report runs.
+- **Devices:** the keyboard can be dismissed by dragging or tapping Done.
+
+The macOS direct download above is still 2.1.5 (Build 25); 2.1.7 ships through the App Store and TestFlight.
+
+## What's New in 2.1.6 (Build 26)
+
+- **Inventory report:** a new "Fetch installed apps and profiles first" switch reads each device's lists before building, and devices never fetched now say "not fetched" instead of "none".
+- **Page layout:** every report picks portrait or landscape from the widths of its tables.
+- **PDF export:** fixed the render timeout and the empty PDF.
+- **Assistant:** fixes for OpenAI 400 errors, "No report was generated", and the on-device model's decode error. It keeps the phone awake during a reply, and the text field stays editable so keyboard suggestions work.
+- **Custom reports:** "not in group" filters now match correctly and unknown filter fields are rejected instead of silently matching everything.
+
+The macOS direct download above is still 2.1.5 (Build 25); 2.1.6 ships through the App Store and TestFlight.
+
 ## What's New in 2.1.5 (Build 25)
 
 - **Workflows:** save, import and export account-specific workflows from Admin Center or the Assistant. Pick a managed device, review its serial number and every step, then run it. Each run's result is shown in the app.
@@ -1075,7 +1096,7 @@ ReportSimpleMDM is one of three companion projects. Each works on its own; toget
 
 | Project | What it is | Talks to |
 |---|---|---|
-| [ReportSimpleMDM](https://github.com/hov172/Report-SimpleMDM) (this app) | Native macOS / iOS / iPadOS client | SimpleMDM API directly; optionally the MunkiReport module (dashboard reads; with write actions on, the assistant can also push findings or request a module sync, only after you approve) |
+| [ReportSimpleMDM](https://github.com/hov172/ReportSimpleMDM) (this app) | Native macOS / iOS / iPadOS client | SimpleMDM API directly; optionally the MunkiReport module (dashboard reads; with write actions on, the assistant can also push findings or request a module sync, only after you approve) |
 | [SimpleMDM-MunkiReport](https://github.com/hov172/SimpleMDM-MunkiReport) | A MunkiReport module that syncs SimpleMDM data into MunkiReport and exposes `/module/simplemdm/...` routes | SimpleMDM API (its own sync); serves the app and the MCP |
 | [SimpleMDM-MCP](https://github.com/hov172/SimpleMDM-MCP) | An MCP server that lets Claude or any MCP client query and act on SimpleMDM in natural language | SimpleMDM API directly; optionally the MunkiReport module (reads data, writes findings) |
 
