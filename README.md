@@ -4,6 +4,8 @@ ReportSimpleMDM is a native SwiftUI client for SimpleMDM that runs on macOS, iOS
 
 The app is designed first as a standalone SimpleMDM operations client. Optional MunkiReport enrichment is supported but additive rather than foundational.
 
+**Assistant guides** · [Questions to ask the Assistant](#common-questions-to-ask-the-assistant) · [Custom report examples](#common-custom-report-requests) · [Find an installed app on one device or across the fleet](#example-k2-assignment-group-and-keyaccess-installation)
+
 ## Download
 
 - **iOS and iPadOS (App Store):** [ReportSimpleMDM on the App Store](https://apps.apple.com/us/app/reportsimplemdm/id6760626379)
@@ -105,6 +107,9 @@ All screenshots use the built-in sample data (Settings, "Try with sample data").
 - [Works With SimpleMDM-MunkiReport And SimpleMDM-MCP](#works-with-simplemdm-munkireport-and-simplemdm-mcp)
 - [Quickstart](#quickstart)
 - [Using The Fleet Assistant And Automation](#using-the-fleet-assistant-and-automation)
+  - [Questions to ask the Assistant](#common-questions-to-ask-the-assistant)
+  - [Custom report examples](#common-custom-report-requests)
+  - [Find an installed app on one device or across the fleet](#example-k2-assignment-group-and-keyaccess-installation)
 - [Deployment Examples](#deployment-examples)
 - [Feature To Data Source Mapping](#feature-to-data-source-mapping)
 - [Capability Matrix](#capability-matrix)
