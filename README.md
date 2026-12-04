@@ -1287,6 +1287,8 @@ A Mac can belong to the K2 assignment group while missing KeyAccess. It can also
 
 | Ask the Assistant | What the report checks |
 | --- | --- |
+| “Is KeyAccess installed on the Mac with serial number SN12345? Show the matching app name.” | Installed apps on that Mac, regardless of its assignment groups. Replace SN12345 with the device’s serial number. |
+| “Which devices across the entire fleet have KeyAccess installed? Include device name, serial number, and assignment groups.” | Installed apps across all platforms and groups, including ungrouped devices. Assignment groups are a display column. |
 | “Which Macs are in the K2 assignment group?” | Recorded membership in K2. |
 | “Which Macs are missing KeyAccess?” | Installed-app inventory across the fleet. |
 | “Which Macs in the K2 assignment group are missing KeyAccess?” | K2 membership and missing KeyAccess on the same Mac. |
