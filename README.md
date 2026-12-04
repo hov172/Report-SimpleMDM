@@ -1224,18 +1224,47 @@ You are billed by the provider on your own account; the app's developer never se
 
 ### Step 2: Ask Something
 
-Open the `Assistant` tab. Every engine reads the same local cache that the rest of the app uses, so sync first if the data looks stale. Prompts that work well:
+Open the `Assistant` tab. Every engine reads the same local cache that the rest of the app uses, so sync first if the data looks stale.
 
-- `how many devices are on each OS version, as a chart`
-- `which Macs have not checked in for 30 days`
-- `list the devices in the Marketing group with FileVault off`
-- `when does our push certificate expire`
-- `run a fleet security audit and summarize the critical findings`
-- `generate an inventory report for the Sales group as Excel`
-- `report of Macs without FileVault by model, with serial and OS version, as PDF`
-- `installed apps report for the Marketing group`
-- `show the latest fleet digest`
-- `which OS update rollouts are behind their deadline`
+#### Common questions to ask the Assistant
+
+Use your own group, app, or profile name in these examples. For a question about one Mac, include its serial number so similarly named devices are easier to distinguish.
+
+| When you want to… | Ask the Assistant |
+| --- | --- |
+| Review fleet changes | “Show the latest fleet digest.” |
+| Find devices that stopped checking in | “Which Macs have not checked in for 30 days? Show serial number and last seen.” |
+| Look up a help desk device | “For the Mac with serial SN12345, what are its model, OS version, and last check-in?” |
+| Check group membership | “Which assignment groups is the Mac with serial SN12345 in?” |
+| Compare OS versions | “How many devices are on each OS version? Show a chart.” |
+| Track an update rollout | “Which OS update rollouts are behind their deadline?” |
+| Triage security findings | “Run a fleet security audit and summarize the critical findings.” |
+| Check encryption | “Which Macs in the Marketing group have FileVault off?” |
+| Check a certificate deadline | “When does our push certificate expire?” |
+| Verify software deployment | “Which Macs in the K2 assignment group are missing KeyAccess?” |
+| Find a missing profile | “Which Macs are missing the Campus Wi-Fi profile?” |
+| Review software by device | “Create an installed apps report for the Marketing group.” |
+| Review local accounts | “Create a report listing local users on each Mac in the Sales group.” |
+| Share an inventory | “Generate an inventory report for the Sales group as Excel.” |
+| Prepare a remediation list | “Create a PDF of Macs without FileVault, grouped by model, with serial number and OS version.” |
+| Review previous actions | “Show the Assistant write audit log.” |
+
+#### Common custom report requests
+
+| Question you need to answer | Prompt to copy |
+| --- | --- |
+| Which Macs should we update first? | “Create a report of Macs sorted by the oldest OS, first 5. Include device name, serial number, and OS version.” |
+| Which iPads are missing our Wi-Fi profile? | “Export a spreadsheet of iPads missing the Campus Wi-Fi profile. Include device name and serial number.” |
+| Who has local admin access? | “Create a report listing local administrator accounts on each Mac.” |
+| What software is installed in Engineering? | “Export a CSV of installed apps on devices in the Engineering assignment group.” |
+| Which assignment groups manage the most devices? | “Create a report of assignment groups with their device counts, largest first.” |
+| Which models have the least disk space available on average? | “Make a report of average free storage by model, lowest first.” |
+| How does OS update status vary across platforms? | “Create a report counting devices by platform and OS status.” |
+| Which iPhones need a supervision review? | “Create a PDF of unsupervised iPhones with device name, serial number, and last seen.” |
+
+For a device list you plan to act on, ask for **serial number** so you can identify Macs with similar names. For a count, say what each row should represent. “Count Macs by model” gives a different result from “List Macs with their model and serial number.”
+
+“Which Macs are missing KeyAccess, grouped by assignment group?” searches across groups and organizes the results. “Which Macs in the K2 assignment group are missing KeyAccess?” limits the search to K2 members. Before following up on a missing app or profile, check **Asked for** and **Coverage** in the attachment to see which devices and inventory the report considered.
 
 What you get back:
 
@@ -1251,6 +1280,20 @@ What you get back:
 - **A footer** on every answer naming the engine, the token count, and, for cloud engines, that the request was sent to that provider.
 
 The side panel (`Fleet brief` on Mac and iPad) shows the compact fleet summary the model sees on every turn.
+
+#### Example: K2 assignment group and KeyAccess installation
+
+A Mac can belong to the K2 assignment group while missing KeyAccess. It can also have KeyAccess installed outside that group.
+
+| Ask the Assistant | What the report checks |
+| --- | --- |
+| “Which Macs are in the K2 assignment group?” | Recorded membership in K2. |
+| “Which Macs are missing KeyAccess?” | Installed-app inventory across the fleet. |
+| “Which Macs in the K2 assignment group are missing KeyAccess?” | K2 membership and missing KeyAccess on the same Mac. |
+
+Check **Asked for** at the top of the report to confirm its scope and filters. **Coverage** shows how many devices had a recent app inventory. A Mac with an unread or stale inventory is excluded from the missing-app results.
+
+If you ask “Which computers are not running K2 or KeyAccess?”, the Assistant treats both names as software and checks installed-app inventory. That inventory cannot show whether a process is currently running.
 
 ### Step 3: Let It Make Changes (Optional)
 
