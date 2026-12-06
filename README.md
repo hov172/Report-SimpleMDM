@@ -34,7 +34,6 @@ The app is designed first as a standalone SimpleMDM operations client. Optional 
 - **Share formats and progress:** every report type exports every format, and the chat shows live progress while a report runs.
 - **Devices:** the keyboard can be dismissed by dragging or tapping Done.
 
-The macOS direct download above is 2.1.9 (Build 30), and 2.1.9 also ships through the App Store and TestFlight.
 
 ## What's New in 2.1.6 (Build 26)
 
@@ -44,7 +43,6 @@ The macOS direct download above is 2.1.9 (Build 30), and 2.1.9 also ships throug
 - **Assistant:** fixes for OpenAI 400 errors, "No report was generated", and the on-device model's decode error. It keeps the phone awake during a reply, and the text field stays editable so keyboard suggestions work.
 - **Custom reports:** "not in group" filters now match correctly and unknown filter fields are rejected instead of silently matching everything.
 
-The macOS direct download above is still 2.1.5 (Build 25); 2.1.6 ships through the App Store and TestFlight.
 
 ## What's New in 2.1.5 (Build 25)
 
