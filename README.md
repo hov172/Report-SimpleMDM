@@ -10,7 +10,20 @@ The app is designed first as a standalone SimpleMDM operations client. Optional 
 
 - **iOS and iPadOS (App Store):** [ReportSimpleMDM on the App Store](https://apps.apple.com/us/app/reportsimplemdm/id6760626379)
 - **macOS (Mac App Store, recommended):** [ReportSimpleMDM on the Mac App Store](https://apps.apple.com/us/app/reportsimplemdm/id6760626379?platform=mac)
-- **macOS (direct, manual alternative):** notarized DMG of [2.2.1 (Build 32)](https://github.com/hov172/Report-SimpleMDM/releases/tag/v2.2.1-build32), split into two files because the app is larger than GitHub's 2 GiB limit per release file. Download both files into one folder and keep their original names (the second ends in `.002.dmgpart`; do not rename or merge them). Then open the `.dmg`, and macOS reads the second part automatically. If it will not open, run `hdiutil verify ReportSimpleMDM-2.2.1-b32.dmg` in that folder; a file smaller than the release listing means the download was cut short, so download it again. If double-clicking fails with error 110, run `hdiutil attach ReportSimpleMDM-2.2.1-b32.dmg` in Terminal from that folder, then `open /Volumes/ReportSimpleMDM` and drag the app to Applications.
+- **macOS (direct, manual alternative):** notarized DMG of [2.2.1 (Build 32)](https://github.com/hov172/Report-SimpleMDM/releases/tag/v2.2.1-build32), split into two files because the app is larger than GitHub's 2 GiB limit per release file, or [one file on Google Drive](https://drive.google.com/file/d/1tpwQoFimaRZ_stmGinm3rGPMiYQLNXWa/view?usp=sharing) (about 2.5 GB, no second part).
+  - **Two files:** download both into one folder and keep their original names (the second ends in `.002.dmgpart`; do not rename or merge them). Then open the `.dmg`; macOS reads the second part automatically.
+  - **Will not open?** A file smaller than its size in the release listing means the download was cut short, so download it again. Then check the image:
+
+    ```sh
+    hdiutil verify ReportSimpleMDM-2.2.1-b32.dmg
+    ```
+
+  - **Error 110 when double-clicking?** Mount it from Terminal in that folder, then drag the app to Applications:
+
+    ```sh
+    hdiutil attach ReportSimpleMDM-2.2.1-b32.dmg
+    open /Volumes/ReportSimpleMDM
+    ```
 - **iOS (TestFlight):** [Join the public beta](https://testflight.apple.com/join/JMh5jvXY) to get builds before they reach the App Store
 
 ## What's New in 2.2.1 (Build 32)
