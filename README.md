@@ -1079,6 +1079,15 @@ That produces three practical sync modes in the UI:
 - `Incremental Snapshot Recovery` — cached data exists but the last session ended before full pagination completed
 - `Incremental Query Paging` — active server-filtered device queries are loading page by page
 
+### Per-Device List Freshness And Background Refresh
+
+Installed apps, installed profiles and local users are separate lists per device, so each needs its own request. They are not part of the device sync.
+
+- **Reuse window.** A list read less than 24 hours ago is reused by the Assistant, custom reports and the per-device lookups. Older or never-read lists are read first, up to 100 devices per request and 600 per question.
+- **Background refresh.** After each sync ends, the 30 enrolled devices whose installed apps and profiles were read longest ago (or never) are re-read in the background, about 2 requests each. Devices read in the last hour are skipped, so frequent syncs do not re-read the same ones. When it finishes, the Assistant rebuilds its snapshot. Users stay on-demand. A fleet of about 460 devices is fully refreshed after about 15 syncs, oldest first.
+- **Forcing a read.** Ask the Assistant to refresh, or it passes `refresh=yes` to `get_app_coverage`, `load_device_lists`, `get_devices_missing_profile` or `get_device_user_count_outliers`. That re-reads lists even when they are under a day old, skipping only those read in the last 5 minutes.
+- **Saying how old.** Answers built from these lists carry `listsAgeHours` (oldest and newest) and, when the oldest is an hour or more old, a note that recent installs or removals may be missing.
+
 ### Snapshots
 
 The app uses launch snapshots so the dashboard and device list can become useful immediately after launch.
@@ -1318,6 +1327,8 @@ A Mac can belong to the K2 assignment group while missing KeyAccess. It can also
 | “Which Macs are missing KeyAccess?” | Installed-app inventory across the fleet. |
 | “Which Macs in the K2 assignment group are missing KeyAccess?” | K2 membership and missing KeyAccess on the same Mac. |
 
+A Mac can hold two copies of an app at once, for example KeyAccess 7.8 beside 8.2. A device counts once. “How many Macs have KeyAccess version 8 or higher?” reports `meeting` (some copy is version 8 or higher), `fullyOn` (no older copy remains) and `alsoOlder` (meets it but still has an older copy). Reports whose sections list apps, profiles or users have one row per installed copy and say “N rows on M devices” when a device has more than one row.
+
 Check **Asked for** at the top of the report to confirm its scope and filters. **Coverage** shows how many devices had a recent app inventory. A Mac with an unread or stale inventory is excluded from the missing-app results.
 
 If you ask “Which computers are not running K2 or KeyAccess?”, the Assistant treats both names as software and checks installed-app inventory. That inventory cannot show whether a process is currently running.
@@ -1540,6 +1551,9 @@ The app covers the following SimpleMDM API v1.55 endpoint groups:
 - Script job completion notifications require the app to remain running (or be resumed via background refresh on iOS) while the job in progress. Notifications will not fire if the app is force-quit before the job completes.
 - Dynamic group filter criteria fields (`filter_attribute`, `filter_operator`, `filter_value`) are displayed as returned by the SimpleMDM API. If the API does not include them in the response for a given group, those rows will not appear.
 
+- Installed apps, profiles and users are per-device reads. Lists under 24 hours old are reused, so a change made in the last hours can be missing until the background refresh or a `refresh=yes` read reaches that device. With about 60 requests a minute allowed, re-reading a fleet of about 460 devices takes several minutes.
+- The bundled model makes the direct macOS DMG larger than GitHub's 2 GiB per-file limit, so recent releases are notes-only; the last DMG is 2.1.9 (Build 30).
+
 ## Known Bugs
 
 None currently known. (Fixed in 1.5.5: dashboard count corruption from active search, search result truncation, and spurious error banner.)
@@ -1654,6 +1668,18 @@ See [PRIVACY.md](PRIVACY.md) and [docs/privacy/cloud-assistant.md](docs/privacy/
 | Webhook | An HTTP endpoint that SimpleMDM notifies when specific MDM events occur |
 
 ## Changelog And Release History
+
+Releases 2.1.6 to 2.2.0 are listed on the [Releases page](https://github.com/hov172/Report-SimpleMDM/releases).
+
+### 2.2.1 (Build 32)
+
+- **Right app counts** — a device with two copies of an app counts once; `get_app_coverage` takes `min_version`, `version`, `status` and `platform` and reports `meeting`, `fullyOn` and `alsoOlder`; an exact app name beats a partial match; `list_app_installs` shows every copy's version; report sections say how many devices their rows are on.
+- **Fresher data** — answers report how old the installed lists are, `refresh=yes` re-reads them, and after each sync the 30 oldest per-device lists are re-read in the background.
+- **Keyboard suggestions** stay tappable while a reply streams.
+
+### 2.2.0 (Build 31)
+
+- Sync prompts, planned tool groups for hosted engines, the Assistant reads the lists it is missing, per-fleet saved names, and rate-limit waits from `Retry-After` and `X-RateLimit-Reset`.
 
 ### 2.1.5 (Build 25)
 
