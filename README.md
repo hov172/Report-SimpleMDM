@@ -10,7 +10,20 @@ The app is designed first as a standalone SimpleMDM operations client. Optional 
 
 - **iOS and iPadOS (App Store):** [ReportSimpleMDM on the App Store](https://apps.apple.com/us/app/reportsimplemdm/id6760626379)
 - **macOS (Mac App Store, recommended):** [ReportSimpleMDM on the Mac App Store](https://apps.apple.com/us/app/reportsimplemdm/id6760626379?platform=mac)
-- **macOS (direct, manual alternative):** notarized DMG of [2.1.9 (Build 30)](https://github.com/hov172/Report-SimpleMDM/releases/tag/v2.1.9-build30), split into two files because the app is larger than GitHub's 2 GiB limit per release file. Download both files into one folder and keep their original names (the second ends in `.002.dmgpart`; do not rename or merge them). Then open the `.dmg`, and macOS reads the second part automatically. If it will not open, run `hdiutil verify ReportSimpleMDM-2.1.9-b30.dmg` in that folder; a file smaller than the release listing means the download was cut short, so download it again. If double-clicking fails with error 110, run `hdiutil attach ReportSimpleMDM-2.1.9-b30.dmg` in Terminal from that folder, then `open /Volumes/ReportSimpleMDM` and drag the app to Applications. A single-file copy (about 2.5 GB, no second part) is on [Google Drive](https://drive.google.com/file/d/1T2-yn4nfk6DU7P9NpZgSKLeOEp9xBfxR/view?usp=sharing).
+- **macOS (direct, manual alternative):** notarized DMG of [2.2.1 (Build 32)](https://github.com/hov172/Report-SimpleMDM/releases/tag/v2.2.1-build32), split into two files because the app is larger than GitHub's 2 GiB limit per release file, or [one file on Google Drive](https://drive.google.com/file/d/1tpwQoFimaRZ_stmGinm3rGPMiYQLNXWa/view?usp=sharing) (about 2.5 GB, no second part).
+  - **Two files:** download both into one folder and keep their original names (the second ends in `.002.dmgpart`; do not rename or merge them). Then open the `.dmg`; macOS reads the second part automatically.
+  - **Will not open?** A file smaller than its size in the release listing means the download was cut short, so download it again. Then check the image:
+
+    ```sh
+    hdiutil verify ReportSimpleMDM-2.2.1-b32.dmg
+    ```
+
+  - **Error 110 when double-clicking?** Mount it from Terminal in that folder, then drag the app to Applications:
+
+    ```sh
+    hdiutil attach ReportSimpleMDM-2.2.1-b32.dmg
+    open /Volumes/ReportSimpleMDM
+    ```
 - **iOS (TestFlight):** [Join the public beta](https://testflight.apple.com/join/JMh5jvXY) to get builds before they reach the App Store
 
 ## What's New in 2.2.1 (Build 32)
@@ -1552,7 +1565,7 @@ The app covers the following SimpleMDM API v1.55 endpoint groups:
 - Dynamic group filter criteria fields (`filter_attribute`, `filter_operator`, `filter_value`) are displayed as returned by the SimpleMDM API. If the API does not include them in the response for a given group, those rows will not appear.
 
 - Installed apps, profiles and users are per-device reads. Lists under 24 hours old are reused, so a change made in the last hours can be missing until the background refresh or a `refresh=yes` read reaches that device. With about 60 requests a minute allowed, re-reading a fleet of about 460 devices takes several minutes.
-- The bundled model makes the direct macOS DMG larger than GitHub's 2 GiB per-file limit, so recent releases are notes-only; the last DMG is 2.1.9 (Build 30).
+- The bundled model makes the direct macOS DMG larger than GitHub's 2 GiB per-file limit, so the direct DMG ships as two files. 2.2.1 (Build 32) has it; 2.2.0 has none.
 
 ## Known Bugs
 
