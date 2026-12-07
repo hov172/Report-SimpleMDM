@@ -13,10 +13,23 @@ The app is designed first as a standalone SimpleMDM operations client. Optional 
 - **macOS (direct, manual alternative):** notarized DMG of [2.1.9 (Build 30)](https://github.com/hov172/Report-SimpleMDM/releases/tag/v2.1.9-build30), split into two files because the app is larger than GitHub's 2 GiB limit per release file. Download both files into one folder and keep their original names (the second ends in `.002.dmgpart`; do not rename or merge them). Then open the `.dmg`, and macOS reads the second part automatically. If it will not open, run `hdiutil verify ReportSimpleMDM-2.1.9-b30.dmg` in that folder; a file smaller than the release listing means the download was cut short, so download it again. If double-clicking fails with error 110, run `hdiutil attach ReportSimpleMDM-2.1.9-b30.dmg` in Terminal from that folder, then `open /Volumes/ReportSimpleMDM` and drag the app to Applications. A single-file copy (about 2.5 GB, no second part) is on [Google Drive](https://drive.google.com/file/d/1T2-yn4nfk6DU7P9NpZgSKLeOEp9xBfxR/view?usp=sharing).
 - **iOS (TestFlight):** [Join the public beta](https://testflight.apple.com/join/JMh5jvXY) to get builds before they reach the App Store
 
+## What's New in 2.2.1 (Build 32)
+
+- **Right app counts:** a device with two copies of an app (an old 7.8 beside a newer 8.x) counts once. "How many have KeyAccess 8 or higher" now reports `meeting`, `fullyOn` (no older copy left) and `alsoOlder`, and reports say how many devices their rows are on.
+- **Fresher data:** answers say how old the installed lists are, you can ask the Assistant to refresh them, and after every sync the oldest per-device lists are re-read in the background.
+- **Keyboard:** suggestions stay tappable while a reply streams.
+
+## What's New in 2.2.0 (Build 31)
+
+- **Fewer tokens, same answers:** OpenAI, OpenRouter and GitHub Models now receive tool groups chosen by your question (about 5,000 tokens a request instead of 33,000); Settings, Assistant, Send all tools restores everything. On a 111-prompt gpt-4.1 check the planned set matched the all-tools set on correct first calls at about a third of the input tokens (see the changelog for the numbers and their limits).
+- **The assistant reads what it is missing:** fleet-wide app, profile and user questions read the per-device lists they need first (up to 600 devices a question), and a **Sync now** banner appears when the cache is old.
+- **Saved names are per fleet**, and `get_device` now includes a device's cached users.
+- Rate-limit waits follow `Retry-After` (seconds or date) and `X-RateLimit-Reset`.
+
 ## What's New in 2.1.9 (Build 30)
 
 - **Smarter names:** when no rule matches an app or profile name, the assistant engine you selected reads the whole installed catalog (name, bundle id, device count) page by page and picks the match; bundle ids such as `com.vendor.k2` now match "K2". A name that still matches nothing is reported in its own "Not found" paragraph.
-- **Saved names:** say "remember K2 is Secure Client" in the chat, or add it under Settings, Assistant, Saved names; reports use it first. Stored on the device, not synced.
+- **Saved names:** say "remember K2 is Secure Client" in the chat, or add it under Settings, Assistant, Saved names; reports use it first. Kept per fleet (the account you are connected to), stored on the device, not synced. Names saved by an older version stay unassigned until you assign them to a fleet in Settings.
 - **Assistant device lists:** installed apps, profiles and local users of a device are read from the server when they were never read or are over a day old, instead of asking you to open the device first.
 - **Focused reports:** "create a PDF of the Macs missing KeyAccess" builds exactly that report (also saved as Word and Excel). Custom reports can list apps, profiles, users and logs, count and cross-tab, total and average, sort and limit, use dates like "30 days ago", and start with an "Asked for" block that shows what the report covers.
 - **Local model:** the bundled model scores 50 of 50 on the assistant evaluation, and text inside a device name can no longer make it run a tool.
@@ -1235,7 +1248,7 @@ You are billed by the provider on your own account; the app's developer never se
 
 ### Step 2: Ask Something
 
-Open the `Assistant` tab. Every engine reads the same local cache that the rest of the app uses, so sync first if the data looks stale.
+Open the `Assistant` tab. Every engine reads the same local cache that the rest of the app uses, so sync first if the data looks stale; the Assistant tab and the banner shown on the other tabs both offer **Sync now**. Fleet-wide app, profile and user questions read any missing per-device lists from SimpleMDM before answering (the status line shows progress), so the first such question on a large fleet takes longer than the next.
 
 #### Common questions to ask the Assistant
 
@@ -1351,7 +1364,8 @@ Read digests under `Admin > Fleet Digest`. Each one exports to PDF or CSV. With 
 - **Ollama on iPhone cannot connect**: use the Mac's LAN IP, not `localhost`, and start Ollama with `OLLAMA_HOST=0.0.0.0 ollama serve` so it listens beyond loopback.
 - **`Load models` fails**: the key is wrong or lacks the models permission (GitHub). The error text names the HTTP status.
 - **On-device answers are shallow**: Apple Intelligence and the bundled model see a keyword-routed subset of tools because of their small context window. Ask narrower questions, or turn on `Send all tools` for Ollama models with a large window.
-- **Answer looks stale**: the assistant only reads the cache. Pull to refresh on the Devices tab, then ask again.
+- **A hosted engine picked the wrong tool**: OpenAI, OpenRouter and GitHub Models get tool groups chosen by your question to keep each request near 5,000 tokens instead of 33,000. If an answer used a near-miss tool, rephrase with the thing you want ("security posture of serial X"), or turn on `Send all tools` (Settings, Assistant) to send everything at about six times the input cost.
+- **Answer looks stale**: the assistant answers from the cache, and reads from the server only the per-device app, profile and user lists a fleet-wide question needs and the cache lacks (up to 600 devices a question). A banner offers **Sync now** when the cache is old or a sync did not finish; tap it, or pull to refresh on the Devices tab, then ask again.
 
 ## Deployment Examples
 
@@ -1961,14 +1975,14 @@ The `Assistant` tab answers questions about the cached fleet, runs audits, gener
 |---|---|---|---|---|
 | Apple Intelligence (on device) | macOS 26 / iOS 26 with Apple Intelligence enabled | nothing | no | 8,192-token window; history capped at six turns and compacted; keyword-routed tool subset (up to 8 tools). |
 | Bundled model (on device) | Apple Silicon Macs, Intel Macs with 16 GB, iPhones and iPads with 8 GB | model fetched by `scripts/fetch_local_model.sh` at build time | no | Qwen3 4B Q4_K_M on `llama.cpp`; ~2.5 GB in the app; loads on first message and unloads when leaving chat. |
-| Ollama (your own server) | Your Mac or LAN server (default `http://localhost:11434`) | a running Ollama instance with a tool-capable model (e.g. `llama3.1`, `qwen3`) | only to your Ollama server | No API key; optional send-all-tools toggle; always includes `find_tools`. |
+| Ollama (your own server) | Your Mac or LAN server (default `http://localhost:11434`) | a running Ollama instance with a tool-capable model (e.g. `llama3.1`, `qwen3`) | only to your Ollama server | No API key; keyword-routed tools plus the ranker's best pick; optional send-all-tools toggle; always includes `find_tools`. |
 | Claude (cloud, your API key) | any supported OS | Anthropic API key in Keychain | yes, on send / Explain | Prompt caching enabled; model list loaded from your key; labelled `Sent to Anthropic` with token counts. |
 | OpenRouter (cloud, your API key) | any supported OS | OpenRouter API key in Keychain | yes, on send / Explain | Accesses OpenRouter's tool-capable catalog; labelled `Sent to OpenRouter`. |
 | GitHub Copilot Models (cloud, your token) | any supported OS | GitHub PAT with `models` permission in Keychain | yes, on send / Explain | Uses `models.github.ai`; labelled `Sent to GitHub`. |
 | OpenAI / Codex (cloud, your API key) | any supported OS | OpenAI API key in Keychain | yes, on send / Explain | Uses `api.openai.com/v1`; labelled `Sent to OpenAI`. |
 
-The assistant registers **237 tools**:
-- **129 read, analytics, builder, report, and operational tools**: full SimpleMDM-MCP read parity over the local cache plus documented server lookups (account logs, managed app configs, MunkiReport module routes), compact `group_by` breakdowns on `list_devices` (`assignment_group`, `os`, `model`, `platform`), payload builders (profiles and declarative JSON), `get_fleet_digest`, `get_os_rollouts`, `get_device_action_history`, `get_app_capabilities`, and `find_tools`.
+The assistant registers **238 tools**:
+- **130 read, analytics, builder, report, and operational tools**: full SimpleMDM-MCP read parity over the local cache plus documented server lookups (account logs, managed app configs, MunkiReport module routes), compact `group_by` breakdowns on `list_devices` (`assignment_group`, `os`, `model`, `platform`), payload builders (profiles and declarative JSON), `get_fleet_digest`, `get_os_rollouts`, `get_device_action_history`, `get_app_capabilities`, and `find_tools`.
 - **108 approval-gated write tools**: disabled by default behind **Settings → Assistant → Allow write actions**. Even when enabled, write tools never execute automatically—every proposed mutation renders an approval card in chat (respecting API key write permissions, showing **Profile Assignment Preview** before group profile removals, and recording **Device Action History** receipts for tracked Restart / Disable Activation Lock commands).
 
 Assistant answers render with native Markdown (`swift-markdown-ui`) and interactive Swift Charts (`ChatChartView`: automatic horizontal bars for dense/long labels, touch/drag value inspection, fullscreen expand viewers for charts and overflowing tables, and a "Building chart…" placeholder while streaming). From chat you can also run audits, generate or recap reports (PDF, Markdown, CSV, DOCX, XLSX), and open/share attached reports directly from the bubble. See [PRIVACY.md](PRIVACY.md) and [docs/privacy/cloud-assistant.md](docs/privacy/cloud-assistant.md) for privacy details.
