@@ -10,21 +10,37 @@ The app is designed first as a standalone SimpleMDM operations client. Optional 
 
 - **iOS and iPadOS (App Store):** [ReportSimpleMDM on the App Store](https://apps.apple.com/us/app/reportsimplemdm/id6760626379)
 - **macOS (Mac App Store, recommended):** [ReportSimpleMDM on the Mac App Store](https://apps.apple.com/us/app/reportsimplemdm/id6760626379?platform=mac)
-- **macOS (direct, manual alternative):** notarized DMG of [2.2.1 (Build 32)](https://github.com/hov172/Report-SimpleMDM/releases/tag/v2.2.1-build32), split into two files because the app is larger than GitHub's 2 GiB limit per release file, or [one file on Google Drive](https://drive.google.com/file/d/1tpwQoFimaRZ_stmGinm3rGPMiYQLNXWa/view?usp=sharing) (about 2.5 GB, no second part).
+- **macOS (direct, manual alternative):** notarized DMG of [2.2.3 (Build 34)](https://github.com/hov172/Report-SimpleMDM/releases/tag/v2.2.3-build34), split into two files because the app is larger than GitHub's 2 GiB limit per release file.
   - **Two files:** download both into one folder and keep their original names (the second ends in `.002.dmgpart`; do not rename or merge them). Then open the `.dmg`; macOS reads the second part automatically.
   - **Will not open?** A file smaller than its size in the release listing means the download was cut short, so download it again. Then check the image:
 
     ```sh
-    hdiutil verify ReportSimpleMDM-2.2.1-b32.dmg
+    hdiutil verify ReportSimpleMDM-2.2.3-b34.dmg
     ```
 
   - **Error 110 when double-clicking?** Mount it from Terminal in that folder, then drag the app to Applications:
 
     ```sh
-    hdiutil attach ReportSimpleMDM-2.2.1-b32.dmg
+    hdiutil attach ReportSimpleMDM-2.2.3-b34.dmg
     open /Volumes/ReportSimpleMDM
     ```
 - **iOS (TestFlight):** [Join the public beta](https://testflight.apple.com/join/JMh5jvXY) to get builds before they reach the App Store
+
+## What's New in 2.2.4 (Build 35)
+
+- **Fleet questions are answered in code:** group, profile, catalog and device totals, device filters, combinations of conditions and "which devices..." lists no longer depend on the model. Version counts work for any app ("how many devices have KeyAccess version 7"), including "no older copy", "nothing newer", "both A and B", "either A or B" and "A but not B". Apple Intelligence and the local model give the same numbers.
+- **Refresh re-syncs everything:** start a question with "refresh" to re-sync the records and re-read the apps and profiles of every device that checked in since its list was read. Data older than 12 hours is re-synced automatically before an answer.
+- **Honest numbers:** devices whose lists could not be read are reported, not counted from old data, and a count a model gives without reading your data is withheld.
+
+## What's New in 2.2.3 (Build 34)
+
+- **Crash fix:** the app could abort while the Assistant was reading its cached per-device lists. They are now stored inside the database. The first launch after updating drops the old cache and the lists are re-read from SimpleMDM when needed, so the first Assistant answer can be slower.
+
+## What's New in 2.2.2 (Build 33)
+
+- **Version counts are exact:** "How many have KeyAccess 8 or higher", "...with no older copy" and "...but still has an older copy" are answered in code from `get_app_coverage`, so Apple Intelligence and the local model give the same numbers. The answer says how old the lists are, and starting with "Refresh, then" re-reads them first.
+- **Other version questions** ("which devices have KeyAccess 8 or higher") now reach the model instead of ending in a report with no number.
+- **Apple Intelligence** tool arguments written `name:value` work, and its list tools return smaller pages so they fit its 4 KB limit.
 
 ## What's New in 2.2.1 (Build 32)
 
@@ -1565,7 +1581,7 @@ The app covers the following SimpleMDM API v1.55 endpoint groups:
 - Dynamic group filter criteria fields (`filter_attribute`, `filter_operator`, `filter_value`) are displayed as returned by the SimpleMDM API. If the API does not include them in the response for a given group, those rows will not appear.
 
 - Installed apps, profiles and users are per-device reads. Lists under 24 hours old are reused, so a change made in the last hours can be missing until the background refresh or a `refresh=yes` read reaches that device. With about 60 requests a minute allowed, re-reading a fleet of about 460 devices takes several minutes.
-- The bundled model makes the direct macOS DMG larger than GitHub's 2 GiB per-file limit, so the direct DMG ships as two files. 2.2.1 (Build 32) has it; 2.2.0 has none.
+- The bundled model makes the direct macOS DMG larger than GitHub's 2 GiB per-file limit, so the direct DMG ships as two files. 2.2.3 (Build 34) has it; 2.2.4 (Build 35) and 2.2.2 (Build 33) have none.
 
 ## Known Bugs
 
@@ -1682,7 +1698,21 @@ See [PRIVACY.md](PRIVACY.md) and [docs/privacy/cloud-assistant.md](docs/privacy/
 
 ## Changelog And Release History
 
-Releases 2.1.6 to 2.2.0 are listed on the [Releases page](https://github.com/hov172/Report-SimpleMDM/releases).
+Releases 2.1.6 to 2.2.1 are listed on the [Releases page](https://github.com/hov172/Report-SimpleMDM/releases).
+
+### 2.2.4 (Build 35)
+
+- **Fleet questions in code** — totals, filters, combined conditions, lists and version counts for any app, same on every engine.
+- **Refresh re-syncs everything** — records plus the apps and profiles of devices that checked in since; data over 12 hours old is re-synced before an answer.
+- **No guessed counts** — an answer a model gives without reading your data is retried and then withheld.
+
+### 2.2.3 (Build 34)
+
+- **Crash fix** — per-device lists are stored inside the database instead of as external files (schema version 3); the old cache is dropped on first launch and re-read on demand.
+
+### 2.2.2 (Build 33)
+
+- **Exact version counts** — "how many ... N or higher", "... with no older copy" and "... but still has an older copy" are answered from `get_app_coverage` without a model reading the numbers; other version questions go to the model; Apple Intelligence `name:value` arguments and smaller list pages.
 
 ### 2.2.1 (Build 32)
 
