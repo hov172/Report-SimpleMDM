@@ -10,7 +10,7 @@ The app is designed first as a standalone SimpleMDM operations client. Optional 
 
 - **iOS and iPadOS (App Store):** [ReportSimpleMDM on the App Store](https://apps.apple.com/us/app/reportsimplemdm/id6760626379)
 - **macOS (Mac App Store, recommended):** [ReportSimpleMDM on the Mac App Store](https://apps.apple.com/us/app/reportsimplemdm/id6760626379?platform=mac)
-- **macOS (direct, manual alternative):** notarized DMG of [2.2.3 (Build 34)](https://github.com/hov172/Report-SimpleMDM/releases/tag/v2.2.3-build34), split into two files because the app is larger than GitHub's 2 GiB limit per release file.
+- **macOS (direct, manual alternative):** notarized DMG of [2.2.3 (Build 34)](https://github.com/hov172/Report-SimpleMDM/releases/tag/v2.2.3-build34), split into two files because the app is larger than GitHub's 2 GiB limit per release file, or [one file on Google Drive](https://drive.google.com/file/d/1-meFCJF-atp5Pal_qNPE4CUneGKRtwwD/view?usp=sharing) (about 2.5 GB).
   - **Two files:** download both into one folder and keep their original names (the second ends in `.002.dmgpart`; do not rename or merge them). Then open the `.dmg`; macOS reads the second part automatically.
   - **Will not open?** A file smaller than its size in the release listing means the download was cut short, so download it again. Then check the image:
 
