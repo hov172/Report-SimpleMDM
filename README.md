@@ -1162,7 +1162,7 @@ ReportSimpleMDM is one of three companion projects. Each works on its own; toget
 
 | Project | What it is | Talks to |
 |---|---|---|
-| [ReportSimpleMDM](https://github.com/hov172/ReportSimpleMDM) (this app) | Native macOS / iOS / iPadOS client | SimpleMDM API directly; optionally the MunkiReport module (dashboard reads; with write actions on, the assistant can also push findings or request a module sync, only after you approve) |
+| [ReportSimpleMDM](https://github.com/hov172/Report-SimpleMDM) (this app) | Native macOS / iOS / iPadOS client | SimpleMDM API directly; optionally the MunkiReport module (dashboard reads; with write actions on, the assistant can also push findings or request a module sync, only after you approve) |
 | [SimpleMDM-MunkiReport](https://github.com/hov172/SimpleMDM-MunkiReport) | A MunkiReport module that syncs SimpleMDM data into MunkiReport and exposes `/module/simplemdm/...` routes | SimpleMDM API (its own sync); serves the app and the MCP |
 | [SimpleMDM-MCP](https://github.com/hov172/SimpleMDM-MCP) | An MCP server that lets Claude or any MCP client query and act on SimpleMDM in natural language | SimpleMDM API directly; optionally the MunkiReport module (reads data, writes findings) |
 
