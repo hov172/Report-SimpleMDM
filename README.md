@@ -10,18 +10,18 @@ The app is designed first as a standalone SimpleMDM operations client. Optional 
 
 - **iOS and iPadOS (App Store):** [ReportSimpleMDM on the App Store](https://apps.apple.com/us/app/reportsimplemdm/id6760626379)
 - **macOS (Mac App Store, recommended):** [ReportSimpleMDM on the Mac App Store](https://apps.apple.com/us/app/reportsimplemdm/id6760626379?platform=mac)
-- **macOS (direct, manual alternative):** notarized DMG of [2.2.3 (Build 34)](https://github.com/hov172/Report-SimpleMDM/releases/tag/v2.2.3-build34), split into two files because the app is larger than GitHub's 2 GiB limit per release file, or [one file on Google Drive](https://drive.google.com/file/d/1-meFCJF-atp5Pal_qNPE4CUneGKRtwwD/view?usp=sharing) (about 2.5 GB).
+- **macOS (direct, manual alternative):** notarized DMG of [2.2.4 (Build 35)](https://github.com/hov172/Report-SimpleMDM/releases/tag/v2.2.4-build35), split into two files because the app is larger than GitHub's 2 GiB limit per release file. A single-file copy of the same 2.2.4 (Build 35) DMG is on [Google Drive](https://drive.google.com/file/d/1XkveBil4v3vaIEa01wHSa0v75jizZv9r/view?usp=sharing) (about 2.5 GB), so there is nothing to join.
   - **Two files:** download both into one folder and keep their original names (the second ends in `.002.dmgpart`; do not rename or merge them). Then open the `.dmg`; macOS reads the second part automatically.
   - **Will not open?** A file smaller than its size in the release listing means the download was cut short, so download it again. Then check the image:
 
     ```sh
-    hdiutil verify ReportSimpleMDM-2.2.3-b34.dmg
+    hdiutil verify ReportSimpleMDM-2.2.4-b35.dmg
     ```
 
   - **Error 110 when double-clicking?** Mount it from Terminal in that folder, then drag the app to Applications:
 
     ```sh
-    hdiutil attach ReportSimpleMDM-2.2.3-b34.dmg
+    hdiutil attach ReportSimpleMDM-2.2.4-b35.dmg
     open /Volumes/ReportSimpleMDM
     ```
 - **iOS (TestFlight):** [Join the public beta](https://testflight.apple.com/join/JMh5jvXY) to get builds before they reach the App Store
@@ -1581,7 +1581,7 @@ The app covers the following SimpleMDM API v1.55 endpoint groups:
 - Dynamic group filter criteria fields (`filter_attribute`, `filter_operator`, `filter_value`) are displayed as returned by the SimpleMDM API. If the API does not include them in the response for a given group, those rows will not appear.
 
 - Installed apps, profiles and users are per-device reads. Lists under 24 hours old are reused, so a change made in the last hours can be missing until the background refresh or a `refresh=yes` read reaches that device. With about 60 requests a minute allowed, re-reading a fleet of about 460 devices takes several minutes.
-- The bundled model makes the direct macOS DMG larger than GitHub's 2 GiB per-file limit, so the direct DMG ships as two files. 2.2.3 (Build 34) has it; 2.2.4 (Build 35) and 2.2.2 (Build 33) have none.
+- The bundled model makes the direct macOS DMG larger than GitHub's 2 GiB per-file limit, so the direct DMG ships as two files. 2.2.4 (Build 35) and 2.2.3 (Build 34) have it; 2.2.2 (Build 33) has none.
 
 ## Known Bugs
 
